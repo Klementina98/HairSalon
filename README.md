@@ -9,7 +9,7 @@ The salon is invented. The phone number, opening hours and location are sample d
 - Cover video in an oval that opens to full screen on scroll, with a pause button
 - Hair coloring section where visitors try six shades on drawn hair
 - Photo cards for extensions, bridal hair and makeup, with colored powder on hover (tap on phones)
-- Preparation tips for each service
+- Preparation tips for each service, with a background video
 - Contact details and a map with an animated scissors pin
 - Works on phones and computers, and turns motion off for visitors who ask their device for less motion
 
@@ -18,8 +18,10 @@ The salon is invented. The phone number, opening hours and location are sample d
 | File | What it is |
 |---|---|
 | `index.html` | The whole page: text, styles and code |
-| `salon2.mp4` | Cover video |
-| `salon2.jpg` | Still picture shown before the video loads |
+| `cover.mp4` | Cover video |
+| `cover.jpg` | Still picture shown before the video loads |
+| `prepare.mp4` | Background video in the "Before your visit" section |
+| `prepare.jpg` | Still picture shown before that video loads |
 | `extensions.jpg` | Extensions photo |
 | `bridal.jpg` | Bridal photo |
 | `makeup.jpg` | Makeup photo |
@@ -67,4 +69,4 @@ The booking buttons call this phone number.
 - Map: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Keep this credit visible on the map.
 - Fonts: Forum and Manrope, from Google Fonts
 
-The photos are used under the [Unsplash License](https://unsplash.com/license). The cover video was supplied by the site owner. Check its license before using the site for a real business.
+The photos are used under the [Unsplash License](https://unsplash.com/license). The two videos were supplied by the site owner. Check their licenses before using the site for a real business.

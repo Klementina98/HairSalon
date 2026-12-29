@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Студио Лунела</title>
-<meta name="description" content="Demo website for Studio Lunela, an invented hair and beauty salon in Skopje, in Macedonian with an English switch. Visitors see the services (hair coloring, extensions, bridal hair, makeup), try hair shades on drawn hair, read how to prepare for a visit, and find the salon on a map with a scissors pin. Blush and aubergine, real photos, and a cover video in an oval that opens on scroll. Also: hairdresser landing page.">
+<meta name="description" content="Demo website for Studio Lunela, an invented hair and beauty salon in Skopje, in Macedonian with an English switch. Visitors see the services (hair coloring, extensions, bridal hair, makeup), try hair shades on drawn hair, read how to prepare for a visit, and find the salon on a map with a scissors pin. Blush and aubergine, real photos, a cover video in an oval that opens on scroll, and a second background video of hair being cut. Also: hairdresser landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;600&display=swap">
 <style>
@@ -40,24 +40,34 @@ header .btn{min-height:44px;padding:6px 22px;font-size:15px}
 @media(max-width:400px){.logo{font-size:21px}header .btn{padding-inline:16px}header{gap:6px}}
 
 .stage{position:relative;height:calc(100svh - 72px);min-height:460px;display:grid;place-items:center;overflow:hidden}
-.mirror{position:absolute;inset:0;clip-path:ellipse(min(43vw,350px) 45% at 50% 48%)}
-.mirror::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a091608,#2a09164d 48%,#2a0916a8 85%)}
-.mirror video{display:block;width:100%;height:100%;object-fit:cover;object-position:10% 50%;transform:translateX(max(0px,min(14vw,50vw - 352px)))}
-#pause{box-shadow:0 0 0 1.5px #fffafa99;position:absolute;right:var(--pad);bottom:22px;width:48px;height:48px;border:0;border-radius:50%;background:var(--plum);color:var(--white);cursor:pointer;display:grid;place-items:center}
-#pause svg{width:18px;height:18px;fill:currentColor}
-.title{position:relative;align-self:end;text-align:center;color:var(--white);padding-inline:12vw;margin-bottom:12svh;text-shadow:0 1px 14px #2a091680}
+.mirror{background:#35131f;position:absolute;inset:0;clip-path:ellipse(min(43vw,350px) 45% at 50% 48%)}
+.mirror::after{content:"";position:absolute;inset:0}
+@media(max-width:899px){
+ .stage .mirror video{height:62%;object-position:47% 50%}
+ .mirror::after{background:linear-gradient(#35131f00 49%,#35131fb0 57%,#35131f 61.5%)}
+}
+@media(min-width:900px){
+ .mirror{clip-path:ellipse(46vw 46% at 50% 48%)}
+ .mirror::after{background:linear-gradient(90deg,#35131f00 57%,#35131fb0 72%,#35131fd9)}
+}
+.mirror video{display:block;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.pause{box-shadow:0 0 0 1.5px #fffafa99;position:absolute;right:var(--pad);bottom:22px;width:48px;height:48px;border:0;border-radius:50%;background:var(--plum);color:var(--white);cursor:pointer;display:grid;place-items:center}
+.pause svg{width:18px;height:18px;fill:currentColor}
+.title{position:relative;align-self:end;text-align:center;color:var(--white);padding-inline:12vw;margin-bottom:11svh;text-shadow:0 1px 14px #2a091680}
 .title .btn{text-shadow:none}
 .title h1{font-size:clamp(50px,7.4vw,88px);line-height:.95}
 .title p{margin:14px auto 20px;max-width:21em}
 .title .btn{background:var(--white);color:var(--plum)}
 .title .btn:hover{background:var(--rose)}
+@media(min-width:900px){
+ .title{align-self:center;justify-self:end;width:30vw;margin:0 7.5vw 5svh 0;padding:0}
+ .title h1{font-size:clamp(60px,7vw,108px)}
+}
 @supports (animation-timeline:view()){
  @media (prefers-reduced-motion:no-preference){
   .hero{height:175svh;view-timeline:--hero}
   .stage{position:sticky;top:72px}
   .mirror{animation:open linear both;animation-timeline:--hero;animation-range:contain 0% contain 85%}
-  .mirror video{animation:slide linear both;animation-timeline:--hero;animation-range:contain 0% contain 85%}
-  @keyframes slide{to{transform:none}}
   @keyframes open{to{clip-path:ellipse(100vw 110% at 50% 48%)}}
  }
 }
@@ -76,13 +86,13 @@ header .btn{min-height:44px;padding:6px 22px;font-size:15px}
 <main id="top">
 <section class="hero">
   <div class="stage">
-    <div class="mirror"><video id="cover" src="salon2.mp4" poster="salon2.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+    <div class="mirror"><video id="cover" src="cover.mp4" poster="cover.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
     <div class="title">
       <h1 data-en="Studio Lunela">Студио Лунела</h1>
       <p data-en="Hair coloring, extensions, bridal hair and makeup in Skopje">Боење, екстензии, невестински фризури и шминка во Скопје</p>
       <a class="btn book" href="#contact" data-en="Book an appointment">Закажи термин</a>
     </div>
-    <button id="pause" type="button" aria-label="Пауза"></button>
+    <button class="pause" id="pause" type="button" aria-label="Пауза"></button>
   </div>
 </section>
 
@@ -145,16 +155,28 @@ header .btn{min-height:44px;padding:6px 22px;font-size:15px}
 </div></section>
 
 <style>
-.prep{background:var(--plum);color:var(--white)}
+.prep{position:relative;overflow:hidden;background:#35131f;color:var(--white)}
+.prep .wrap{position:relative}
+.prep .film{position:absolute;inset:0}
+.prep video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.prep .film::after{content:"";position:absolute;inset:0;background:#35131fc7}
 .prep p{color:#f3d9da}
 .prep .lead{margin-top:16px;max-width:36em}
 .prep dl{margin:clamp(32px,5vw,60px) 0 0}
-.prep dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding:24px 0;border-top:1px solid #85506a}
+.prep dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding:24px 0;border-top:1px solid #b98a9b80}
 .prep dt{font:400 28px/1.15 Forum,Georgia,serif}
 .prep dd{margin:0;max-width:40em;color:#f3d9da}
 @media(max-width:640px){.prep dl div{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){
+ .prep .film{left:auto;width:50vw}
+ .prep .film::after{background:linear-gradient(90deg,#35131f,#35131f99 28%,#35131f1f 60%,#35131f33)}
+ .prep .lead,.prep dl,.prep h2{max-width:min(54vw,680px)}
+ .prep dl div{grid-template-columns:minmax(0,11em) minmax(0,1fr)}
+}
 </style>
-<section class="band prep" id="prepare"><div class="wrap">
+<section class="band prep" id="prepare">
+<div class="film"><video id="prepFilm" src="prepare.mp4" poster="prepare.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+<div class="wrap">
   <h2 data-en="Before your visit">Пред да дојдете</h2>
   <p class="lead" data-en="A little preparation makes the appointment easier and the result closer to what you imagined.">Малку подготовка го олеснува терминот, а резултатот е поблиску до она што сте го замислиле.</p>
   <dl>
@@ -163,7 +185,8 @@ header .btn{min-height:44px;padding:6px 22px;font-size:15px}
     <div><dt data-en="For brides">За невести</dt><dd data-en="Get in touch as soon as you know the date. A photo of the dress and the veil helps with choosing the hairstyle.">Јавете се штом ќе го знаете датумот. Фотографија од фустанот и превезот помага при изборот на фризура.</dd></div>
     <div><dt data-en="For makeup">За шминка</dt><dd data-en="Arrive with a clean face, and mention any allergies or sensitive skin.">Дојдете со чисто лице и споменете ако имате алергии или чувствителна кожа.</dd></div>
   </dl>
-</div></section>
+</div><button class="pause" id="pause2" type="button" aria-label="Пауза"></button>
+</section>
 
 <style>
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:end}
@@ -335,15 +358,23 @@ const jobs=new Map([[$('colorHair'),drawColor]]);
 const ro=new ResizeObserver(es=>es.forEach(e=>jobs.get(e.target)()));
 jobs.forEach((_,c)=>ro.observe(c));
 
-/* Cover video: plays by itself, with a pause button */
-const film=$('cover'),icon=()=>{
-  const en=document.documentElement.lang==='en',off=film.paused;
-  $('pause').innerHTML=off?'<svg viewBox="0 0 18 18"><path d="M4 1L17 9L4 17Z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M2 1H7V17H2ZM11 1H16V17H11Z"/></svg>';
-  $('pause').setAttribute('aria-label',off?(en?'Play video':'Пушти видео'):(en?'Pause video':'Паузирај видео'));
-};
-film.addEventListener('play',icon);film.addEventListener('pause',icon);icon();
-$('pause').addEventListener('click',()=>film.paused?film.play().catch(()=>{}):film.pause());
-if(!still.matches)film.play().catch(()=>{});
+/* Videos: play while on screen, each with a pause button */
+const films=[['cover','pause'],['prepFilm','pause2']].map(([v,b])=>({v:$(v),b:$(b),off:still.matches}));
+const icon=()=>films.forEach(({v,b})=>{
+  const en=document.documentElement.lang==='en';
+  b.innerHTML=v.paused?'<svg viewBox="0 0 18 18"><path d="M4 1L17 9L4 17Z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M2 1H7V17H2ZM11 1H16V17H11Z"/></svg>';
+  b.setAttribute('aria-label',v.paused?(en?'Play video':'Пушти видео'):(en?'Pause video':'Паузирај видео'));
+});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{
+  const f=films.find(o=>o.v===e.target);
+  if(e.isIntersecting&&!f.off)f.v.play().catch(()=>{});else f.v.pause();
+}));
+films.forEach(f=>{
+  f.v.addEventListener('play',icon);f.v.addEventListener('pause',icon);
+  f.b.addEventListener('click',()=>{f.off=!f.v.paused;f.off?f.v.pause():f.v.play().catch(()=>{})});
+  seen.observe(f.v);
+});
+icon();
 
 /* Macedonian / English */
 const words=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent,e.dataset.en]);
