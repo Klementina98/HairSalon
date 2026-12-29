@@ -6,7 +6,7 @@
 <title>Студио Лунела</title>
 <meta name="description" content="Demo website for Studio Lunela, an invented hair and beauty salon in Skopje, in Macedonian with an English switch. Visitors see the services (hair coloring, extensions, bridal hair, makeup), try hair shades on drawn hair, read how to prepare for a visit, and find the salon on a map with a scissors pin. Blush and aubergine, real photos, a cover video in an oval that opens on scroll, and a second background video of hair being cut. Also: hairdresser landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#f7e7e6;--ink:#35131f;--soft:#7a4d5b;--plum:#4b1b2e;--rose:#e9bfc0;--white:#fffafa;--pad:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
@@ -196,6 +196,11 @@ header .btn{min-height:44px;padding:6px 22px;font-size:15px}
 .contact dt{color:var(--soft);font-size:15px}
 .contact dd{margin:2px 0 0;font-size:20px;font-weight:600}
 footer{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:26px var(--pad);background:var(--rose);font-size:15px}
+.made{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:18px var(--pad);background:var(--plum);color:var(--rose);font-size:14px}
+.made b{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:18px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.made svg{width:19px;height:17px}
+.made i{font-style:normal;color:#f26a36}
+@media(max-width:700px){.made{justify-content:center}}
 @media(max-width:700px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
@@ -248,6 +253,10 @@ footer{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;pa
 </section>
 </main>
 <footer><span data-en="© 2026 Studio Lunela">© 2026 Студио Лунела</span><span data-en="Demo site · invented salon, sample details">Демо сајт · измислен салон, примерни податоци</span></footer>
+<div class="made">
+  <span data-en="Website by">Изработено од</span>
+  <b><svg viewBox="0 0 38 34" fill="none" stroke-width="7" aria-hidden="true"><path d="M3 3L17 17L3 31" stroke="#fff"/><path d="M19 3L33 17L19 31" stroke="#f26a36"/></svg><span><i>2</i>devs</span></b>
+</div>
 
 <script>
 {
