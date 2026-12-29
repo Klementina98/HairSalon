@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Студио Лунела</title>
+<meta name="description" content="Demo website for Studio Lunela, an invented hair and beauty salon in Skopje, in Macedonian with an English switch. Visitors see the services (hair coloring, extensions, bridal hair, makeup), try hair shades on drawn hair, read how to prepare for a visit, and find the salon on a map with a scissors pin. Blush and aubergine, real photos, and a cover video in an oval that opens on scroll. Also: hairdresser landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;600&display=swap">
+<style>
+:root{--bg:#f7e7e6;--ink:#35131f;--soft:#7a4d5b;--plum:#4b1b2e;--rose:#e9bfc0;--white:#fffafa;--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.logo{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,56px)}
+h3{font-size:clamp(28px,3vw,36px)}
+canvas{display:block;width:100%;height:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(56px,8vw,112px) var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 28px;border-radius:50px;background:var(--plum);color:var(--white);font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:#6d2a45}
+:focus-visible{outline:3px solid #b3365f;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:clamp(12px,3vw,32px);height:72px;padding-inline:var(--pad);background:var(--bg)}
+.logo{font-size:25px;text-decoration:none;margin-right:auto;white-space:nowrap}
+header nav{display:flex;gap:28px}
+header nav a{text-decoration:none;padding:10px 0}
+header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+#lang{font:600 15px Manrope,sans-serif;color:var(--ink);background:none;border:0;min-width:44px;min-height:44px;cursor:pointer}
+header .btn{min-height:44px;padding:6px 22px;font-size:15px}
+@media(max-width:760px){header nav{display:none}}
+@media(max-width:400px){.logo{font-size:21px}header .btn{padding-inline:16px}header{gap:6px}}
+
+.stage{position:relative;height:calc(100svh - 72px);min-height:460px;display:grid;place-items:center;overflow:hidden}
+.mirror{position:absolute;inset:0;clip-path:ellipse(min(43vw,350px) 45% at 50% 48%)}
+.mirror::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a091608,#2a09164d 48%,#2a0916a8 85%)}
+.mirror video{display:block;width:100%;height:100%;object-fit:cover;object-position:10% 50%;transform:translateX(max(0px,min(14vw,50vw - 352px)))}
+#pause{box-shadow:0 0 0 1.5px #fffafa99;position:absolute;right:var(--pad);bottom:22px;width:48px;height:48px;border:0;border-radius:50%;background:var(--plum);color:var(--white);cursor:pointer;display:grid;place-items:center}
+#pause svg{width:18px;height:18px;fill:currentColor}
+.title{position:relative;align-self:end;text-align:center;color:var(--white);padding-inline:12vw;margin-bottom:12svh;text-shadow:0 1px 14px #2a091680}
+.title .btn{text-shadow:none}
+.title h1{font-size:clamp(50px,7.4vw,88px);line-height:.95}
+.title p{margin:14px auto 20px;max-width:21em}
+.title .btn{background:var(--white);color:var(--plum)}
+.title .btn:hover{background:var(--rose)}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  .hero{height:175svh;view-timeline:--hero}
+  .stage{position:sticky;top:72px}
+  .mirror{animation:open linear both;animation-timeline:--hero;animation-range:contain 0% contain 85%}
+  .mirror video{animation:slide linear both;animation-timeline:--hero;animation-range:contain 0% contain 85%}
+  @keyframes slide{to{transform:none}}
+  @keyframes open{to{clip-path:ellipse(100vw 110% at 50% 48%)}}
+ }
+}
+</style>
+<header>
+  <a class="logo" href="#top" data-en="Studio Lunela">Студио Лунела</a>
+  <nav>
+    <a href="#services" data-en="Services">Услуги</a>
+    <a href="#prepare" data-en="Before your visit">Пред термин</a>
+    <a href="#contact" data-en="Contact">Контакт</a>
+  </nav>
+  <button id="lang" type="button" aria-label="Switch to English">EN</button>
+  <a class="btn book" href="#contact" data-en="Book">Закажи</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="stage">
+    <div class="mirror"><video id="cover" src="salon2.mp4" poster="salon2.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+    <div class="title">
+      <h1 data-en="Studio Lunela">Студио Лунела</h1>
+      <p data-en="Hair coloring, extensions, bridal hair and makeup in Skopje">Боење, екстензии, невестински фризури и шминка во Скопје</p>
+      <a class="btn book" href="#contact" data-en="Book an appointment">Закажи термин</a>
+    </div>
+    <button id="pause" type="button" aria-label="Пауза"></button>
+  </div>
+</section>
+
+<style>
+.color{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(32px,5vw,64px)}
+.color .pic{height:clamp(340px,52vw,580px);border-radius:300px 300px 24px 24px;overflow:hidden}
+.color p{margin-top:16px;max-width:34em}
+.shades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;margin-top:32px;border:0;padding:0}
+.shades button{font:400 15px/1.3 Manrope,sans-serif;color:var(--ink);background:none;border:0;padding:4px;cursor:pointer;display:grid;justify-items:center;gap:8px;align-content:start}
+.shades i{width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 4px var(--bg),0 0 0 5px transparent;transition:box-shadow .2s}
+.shades button:hover i{box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--soft)}
+.shades [aria-pressed=true]{font-weight:600}
+.shades [aria-pressed=true] i{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--plum)}
+.color .note{font-size:14px;color:var(--soft);margin-top:24px}
+@media(max-width:700px){.color{grid-template-columns:minmax(0,1fr)}.color .pic{height:400px}}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <h2 data-en="What we do">Што работиме</h2>
+  <div class="color">
+    <div class="pic"><canvas id="colorHair" role="img" aria-label="Коса во избраната нијанса"></canvas></div>
+    <div>
+      <h3 data-en="Hair coloring">Боење коса</h3>
+      <p data-en="From a quiet refresh to a completely new shade. Tap a color to see the mood it brings, then tell us which one feels like you.">Од нежно освежување до сосема нова нијанса. Допрете боја за да го видите расположението што го носи, па кажете ни која е вашата.</p>
+      <div class="shades" id="shades"></div>
+      <p class="note" data-en="The drawing is for inspiration. The result depends on your natural color.">Цртежот е за инспирација. Резултатот зависи од вашата природна боја.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.three{background:var(--rose)}
+.three .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.three article{display:flex;flex-direction:column}
+.three .pic{height:clamp(320px,34vw,430px);border-radius:24px;overflow:hidden;background:var(--white);margin-bottom:24px}
+.three p{margin-top:12px;max-width:34em}
+.makeup .pic{position:relative}
+#powder{position:absolute;inset:0;pointer-events:none}
+.three .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.three article:hover img{transform:scale(1.07)}}
+@media(max-width:860px){.three .wrap{grid-template-columns:minmax(0,1fr);gap:56px}.three .pic{height:360px}}
+</style>
+<section class="band three"><div class="wrap">
+  <article>
+    <div class="pic"><img src="extensions.jpg" alt="Долга, брановидна руса коса одзади" width="968" height="930" loading="lazy"></div>
+    <h3 data-en="Extensions">Екстензии</h3>
+    <p data-en="More length, more volume, or both, matched to the color of your own hair.">Повеќе должина, повеќе волумен или и двете, усогласени со бојата на вашата коса.</p>
+  </article>
+  <article>
+    <div class="pic"><img src="bridal.jpg" alt="Невестинска фризура со бисерен украс и превез" width="968" height="992" loading="lazy"></div>
+    <h3 data-en="Bridal">За невести</h3>
+    <p data-en="A hairstyle that suits the dress, the veil and you, and still looks right at the last dance.">Фризура што одговара на фустанот, на превезот и на вас, и што изгледа убаво и на последното оро.</p>
+  </article>
+  <article class="makeup" id="makeup">
+    <div class="pic">
+      <img src="makeup.jpg" alt="Четки за шминка во облак од пудра" width="968" height="992" loading="lazy"><canvas id="powder" aria-hidden="true"></canvas>
+    </div>
+    <h3 data-en="Makeup">Шминка</h3>
+    <p data-en="Light for daytime, fuller for the evening. For weddings, proms and every celebration in between.">Нежна за преку ден, понагласена за вечер. За свадби, матури и секоја прослава меѓу нив.</p>
+  </article>
+</div></section>
+
+<style>
+.prep{background:var(--plum);color:var(--white)}
+.prep p{color:#f3d9da}
+.prep .lead{margin-top:16px;max-width:36em}
+.prep dl{margin:clamp(32px,5vw,60px) 0 0}
+.prep dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding:24px 0;border-top:1px solid #85506a}
+.prep dt{font:400 28px/1.15 Forum,Georgia,serif}
+.prep dd{margin:0;max-width:40em;color:#f3d9da}
+@media(max-width:640px){.prep dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band prep" id="prepare"><div class="wrap">
+  <h2 data-en="Before your visit">Пред да дојдете</h2>
+  <p class="lead" data-en="A little preparation makes the appointment easier and the result closer to what you imagined.">Малку подготовка го олеснува терминот, а резултатот е поблиску до она што сте го замислиле.</p>
+  <dl>
+    <div><dt data-en="For coloring">За боење</dt><dd data-en="Bring two or three photos of shades you like, and tell us if you have colored your hair before, including at home.">Понесете две-три фотографии од нијанси што ви се допаѓаат и кажете ни дали веќе сте ја боеле косата, вклучително и дома.</dd></div>
+    <div><dt data-en="For extensions">За екстензии</dt><dd data-en="Come with your hair in its everyday color, so the strands can be matched to it.">Дојдете со косата во вашата секојдневна боја, за прамените да се усогласат со неа.</dd></div>
+    <div><dt data-en="For brides">За невести</dt><dd data-en="Get in touch as soon as you know the date. A photo of the dress and the veil helps with choosing the hairstyle.">Јавете се штом ќе го знаете датумот. Фотографија од фустанот и превезот помага при изборот на фризура.</dd></div>
+    <div><dt data-en="For makeup">За шминка</dt><dd data-en="Arrive with a clean face, and mention any allergies or sensitive skin.">Дојдете со чисто лице и споменете ако имате алергии или чувствителна кожа.</dd></div>
+  </dl>
+</div></section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:end}
+.contact address{font:400 clamp(34px,5.4vw,64px)/1.1 Forum,Georgia,serif;margin:28px 0 32px}
+.contact dl{margin:0}
+.contact dl div{padding:20px 0;border-top:1px solid #cf9fa6}
+.contact dt{color:var(--soft);font-size:15px}
+.contact dd{margin:2px 0 0;font-size:20px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:26px var(--pad);background:var(--rose);font-size:15px}
+@media(max-width:700px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2 data-en="See you in Skopje">Се гледаме во Скопје</h2>
+    <address data-en="Makedonija Street, Center, Skopje">ул. Македонија, Центар, Скопје</address>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=41.9940%2C21.4310" target="_blank" rel="noopener" data-en="Open in Google Maps">Отвори на Google Maps</a>
+  </div>
+  <dl>
+    <div><dt data-en="Phone for appointments">Телефон за закажување</dt><dd id="phone" data-en="Coming soon">Наскоро</dd></div>
+    <div><dt data-en="Opening hours">Работно време</dt><dd id="hours" data-en="Coming soon">Наскоро</dd></div>
+  </dl>
+</div></section>
+
+<style>
+.map{position:relative;height:clamp(440px,52vw,660px);overflow:hidden;background:var(--rose)}
+.map>img{position:absolute;left:50%;top:50%;width:max(1860px,108vw);max-width:none;height:auto;transform:translate(-47%,-47.7%)}
+.map::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px #4b1b2e40}
+.pin{position:absolute;z-index:1;left:50%;top:50%;width:92px;height:122px;margin:-122px 0 0 -46px;text-decoration:none;color:var(--ink)}
+.pin svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;filter:drop-shadow(0 8px 8px #35131f59);animation:sway 4s ease-in-out infinite}
+.pin::before{content:"";position:absolute;left:50%;bottom:-14px;width:70px;height:28px;margin-left:-35px;border-radius:50%;border:3px solid var(--plum);animation:ring 2.4s ease-out infinite}
+.pin b{position:absolute;left:calc(100% + 6px);top:26px;white-space:nowrap;background:var(--white);padding:8px 16px;border-radius:30px;font:400 21px/1.2 Forum,Georgia,serif;box-shadow:0 6px 18px #35131f40}
+.pin .s1,.pin .s2{transform-origin:46px 47px;animation:snip 2.4s ease-in-out infinite}
+.pin .s2{animation-name:snap}
+.pin .lock{animation:fall 2.4s ease-in infinite}
+.pin:hover svg{animation-duration:1.2s}.pin:hover .s1,.pin:hover .s2,.pin:hover .lock{animation-duration:.9s}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes ring{from{transform:scale(.3);opacity:.9}to{transform:scale(1.7);opacity:0}}
+@keyframes snip{0%,40%,70%,100%{transform:rotate(17deg)}55%,85%{transform:rotate(2deg)}}
+@keyframes snap{0%,40%,70%,100%{transform:rotate(-17deg)}55%,85%{transform:rotate(-2deg)}}
+@keyframes fall{0%,50%{transform:none;opacity:0}56%{opacity:1}100%{transform:translate(9px,54px) rotate(80deg);opacity:0}}
+.credit{position:absolute;z-index:1;right:0;bottom:0;background:#fffafae0;padding:3px 10px;font-size:13px}
+@media(max-width:600px){.pin b{left:50%;top:auto;bottom:calc(100% + 8px);transform:translateX(-50%)}}
+</style>
+<section class="map" aria-label="Мапа">
+  <img src="map.jpg" alt="Мапа на центарот на Скопје со улицата Македонија" width="1860" height="838">
+  <a class="pin" href="https://www.google.com/maps/search/?api=1&query=41.9940%2C21.4310" target="_blank" rel="noopener">
+    <svg viewBox="0 0 92 122" aria-hidden="true">
+      <path d="M46 121C40 100 4 78 4 45A42 42 0 0 1 88 45C88 78 52 100 46 121Z" fill="#4b1b2e"/>
+      <path d="M46 121C40 100 4 78 4 45A42 42 0 0 1 28 7C12 40 26 84 46 121Z" fill="#7a2c49"/>
+      <circle cx="46" cy="45" r="32" fill="#fffafa"/>
+      <path class="lock" d="M46 20q7 5 1 10t1 10" fill="none" stroke="#b6562c" stroke-width="3.5" stroke-linecap="round"/>
+      <g class="s1"><path d="M43.6 47L46 18Q50 30 48.4 47Z" fill="#4b1b2e"/><path d="M46 47L39.500 58" stroke="#c0446a" stroke-width="4"/><circle cx="37" cy="63" r="6" fill="none" stroke="#c0446a" stroke-width="4"/></g>
+      <g class="s2"><path d="M48.400 47L46 18Q42 30 43.600 47Z" fill="#7a2c49"/><path d="M46 47L52.500 58" stroke="#c0446a" stroke-width="4"/><circle cx="55" cy="63" r="6" fill="none" stroke="#c0446a" stroke-width="4"/></g>
+      <circle cx="46" cy="47" r="2.600" fill="#fffafa"/>
+    </svg>
+    <b data-en="Studio Lunela">Студио Лунела</b>
+  </a>
+  <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+</section>
+</main>
+<footer><span data-en="© 2026 Studio Lunela">© 2026 Студио Лунела</span><span data-en="Demo site · invented salon, sample details">Демо сајт · измислен салон, примерни податоци</span></footer>
+
+<script>
+{
+/* ===== SALON DETAILS: fill these in and the page updates itself ===== */
+const SALON={
+  phone:'070 000 000',                 // e.g. '+389 7X XXX XXX'
+  hours:{mk:'Пон – Саб, 09:00 – 20:00',en:'Mon – Sat, 09:00 – 20:00'}       // e.g. {mk:'Пон – Саб, 09:00 – 20:00', en:'Mon – Sat, 09:00 – 20:00'}
+};
+const $=i=>document.getElementById(i);
+
+/* Fill in phone and hours */
+if(SALON.phone){
+  const tel='tel:'+SALON.phone.replace(/[^+\d]/g,''),a=document.createElement('a');
+  a.href=tel;a.textContent=SALON.phone;
+  $('phone').removeAttribute('data-en');$('phone').replaceChildren(a);
+  document.querySelectorAll('.book').forEach(b=>b.href=tel);
+}
+if(SALON.hours.mk){$('hours').textContent=SALON.hours.mk;$('hours').dataset.en=SALON.hours.en||SALON.hours.mk}
+
+/* Hair drawing. A shade is [shadow, middle, light] */
+const SHADES=[
+  ['Чоколадо','Chocolate',[[38,18,14],[98,54,38],[186,124,92]]],
+  ['Бакар','Copper',[[82,26,12],[182,78,36],[246,164,104]]],
+  ['Бургунд','Burgundy',[[44,6,20],[126,24,52],[214,92,118]]],
+  ['Мед','Honey',[[104,62,26],[196,140,74],[250,216,154]]],
+  ['Ледено руса','Ice blonde',[[132,116,104],[208,194,178],[250,244,234]]],
+  ['Црна','Black',[[10,8,14],[36,32,44],[112,108,130]]]
+];
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const rgb=c=>`rgb(${c.map(Math.round)})`;
+const tone=(s,t)=>t<.5?mix(s[0],s[1],t*2):mix(s[1],s[2],t*2-1);
+const rng=n=>()=>{n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const prep=c=>{
+  const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2),x=c.getContext('2d');
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.lineCap='round';return[x,w,h];
+};
+/* Falling waves. o: shade, len 0..1, from/to = share of width, bg */
+const fall=(c,o)=>{
+  const[x,w,h]=prep(c);if(!w||!h)return;
+  const r=rng(7),len=o.len||1.1,from=o.from??-.15,to=o.to??1.15;
+  x.fillStyle=o.bg||rgb(o.shade[0]);x.fillRect(0,0,w,h);
+  const G=Array.from({length:10},(_,i)=>{
+    const g=x.createLinearGradient(0,0,w*.25,h*Math.min(len,1)),b=.08+i*.062;
+    [[0,-.1],[.2,.12],[.32,.34],[.46,0],[.6,-.12],[.76,.26],[.9,.02],[1,-.05]].forEach(([p,k])=>g.addColorStop(p,rgb(tone(o.shade,Math.max(0,Math.min(1,b+k*(.5+i*.08)))))));
+    return g});
+  const span=w*(to-from),n=Math.round(Math.min(1100,span*1.5)),amp=Math.min(w*.07,46);
+  for(let i=0;i<n;i++){
+    const u=r(),dep=i/n,lock=Math.floor(u*13),ph=lock*.55+u*2.5+(r()-.5)*.35;
+    const x0=w*from+u*span,end=h*len*(o.len?.86+r()*.14:1),wav=amp*(.75+.25*Math.sin(lock*2.1));
+    x.strokeStyle=G[Math.min(9,Math.floor((dep*.55+r()*.45)*10))];x.lineWidth=.6+r()*(dep<.4?3.4:1.5);
+    x.beginPath();
+    for(let k=0;k<=22;k++){
+      const q=k/22,y=-6+q*(end+6),grow=.25+q*.9;
+      const pull=o.len?(.5-u)*w*.2*q*q:0;
+      const px=x0+pull+Math.sin(q*7.4*Math.max(len,.6)+ph)*wav*grow+Math.sin(q*3+u*5)*amp*.5;
+      k?x.lineTo(px,y):x.moveTo(px,y);
+    }
+    x.stroke();
+  }
+};
+/* Makeup: on hover (or tap) colored powder drifts off the brush in the photo */
+{
+  const calm=matchMedia('(prefers-reduced-motion:reduce)'),W=968,H=992,COLORS=[[255,120,150],[255,176,120],[226,96,190],[255,214,150],[240,70,96]];
+  let dust=[],on=false,t=0,last=0,live=false,timer=0;
+  const frame=now=>{
+    const dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;
+    if(on){
+      t+=dt;const c=COLORS[Math.floor(t/1.3)%COLORS.length],n=Math.random()<dt*(t%1.3<.55?260:70)?4:0;
+      for(let i=0;i<n;i++){
+        const e=Math.random(),speck=Math.random()<.72,s=60+Math.random()*200,a=-1.15+Math.random()*1.5;
+        dust.push({c,x:500+Math.sin(e*3.14)*75,y:165+e*310,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:speck?1+Math.random()*2.6:26+Math.random()*52,o:speck?.95:.16,speck,age:0,life:1.2+Math.random()*1.8});
+      }
+    }
+    const[x,w,h]=prep($('powder')),sc=Math.max(w/W,h/H);
+    x.translate((w-W*sc)/2,(h-H*sc)/2);x.scale(sc,sc);x.globalCompositeOperation='lighter';
+    dust=dust.filter(d=>(d.age+=dt)<d.life);
+    for(const d of dust){
+      d.vx*=1-.9*dt;d.vy=d.vy*(1-.9*dt)+14*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;
+      const u=d.age/d.life,R=d.speck?d.r:d.r*(1+u*1.4),o=d.o*Math.min(1,u*7)*(1-u),c=d.c.join();
+      if(d.speck)x.fillStyle=`rgba(${c},${o})`;
+      else{const G=x.createRadialGradient(d.x,d.y,0,d.x,d.y,R);G.addColorStop(0,`rgba(${c},${o})`);G.addColorStop(1,`rgba(${c},0)`);x.fillStyle=G}
+      x.beginPath();x.arc(d.x,d.y,R,0,7);x.fill();
+    }
+    live=on||dust.length>0;if(live)requestAnimationFrame(frame);
+  };
+  const go=v=>{if(v&&calm.matches)return;if(v&&!on)t=0;on=v;if(on&&!live){live=true;last=performance.now();requestAnimationFrame(frame)}};
+  const card=$('makeup');
+  card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(true)});
+  card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')go(false)});
+  card.addEventListener('click',e=>{if(e.pointerType==='mouse')return;go(true);clearTimeout(timer);timer=setTimeout(()=>go(false),6000)});
+}
+
+/* Shade picker */
+let cur=SHADES[1][2],pick=1,raf=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+$('shades').innerHTML=SHADES.map(([m,e,s],i)=>`<button type="button" aria-pressed="${i===pick}"><i style="background:linear-gradient(135deg,${rgb(s[2])},${rgb(s[1])} 45%,${rgb(s[0])})"></i><span data-en="${e}">${m}</span></button>`).join('');
+const drawColor=()=>fall($('colorHair'),{shade:cur});
+[...$('shades').children].forEach((b,i)=>b.addEventListener('click',()=>{
+  pick=i;[...$('shades').children].forEach((o,k)=>o.setAttribute('aria-pressed',k===i));
+  const a=cur,z=SHADES[i][2],t0=performance.now();cancelAnimationFrame(raf);
+  const step=t=>{const p=still.matches?1:Math.max(0,Math.min(1,(t-t0)/450));cur=a.map((c,k)=>mix(c,z[k],p));drawColor();if(p<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}));
+
+/* Draw, and redraw when sizes change */
+const jobs=new Map([[$('colorHair'),drawColor]]);
+const ro=new ResizeObserver(es=>es.forEach(e=>jobs.get(e.target)()));
+jobs.forEach((_,c)=>ro.observe(c));
+
+/* Cover video: plays by itself, with a pause button */
+const film=$('cover'),icon=()=>{
+  const en=document.documentElement.lang==='en',off=film.paused;
+  $('pause').innerHTML=off?'<svg viewBox="0 0 18 18"><path d="M4 1L17 9L4 17Z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M2 1H7V17H2ZM11 1H16V17H11Z"/></svg>';
+  $('pause').setAttribute('aria-label',off?(en?'Play video':'Пушти видео'):(en?'Pause video':'Паузирај видео'));
+};
+film.addEventListener('play',icon);film.addEventListener('pause',icon);icon();
+$('pause').addEventListener('click',()=>film.paused?film.play().catch(()=>{}):film.pause());
+if(!still.matches)film.play().catch(()=>{});
+
+/* Macedonian / English */
+const words=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent,e.dataset.en]);
+const setLang=en=>{
+  words.forEach(([e,m,n])=>e.textContent=en?n:m);
+  document.documentElement.lang=en?'en':'mk';
+  $('lang').textContent=en?'МК':'EN';$('lang').setAttribute('aria-label',en?'Префрли на македонски':'Switch to English');
+  icon();
+  try{localStorage.setItem('lunela-lang',en?'en':'mk')}catch{}
+};
+$('lang').addEventListener('click',()=>setLang(document.documentElement.lang==='mk'));
+try{if(localStorage.getItem('lunela-lang')==='en')setLang(true)}catch{}
+}
+</script>
+</body>
+</html>
